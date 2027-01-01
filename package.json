@@ -1,0 +1,16 @@
+{
+  "name": "log-viewer",
+  "version": "1.0.0",
+  "description": "Lightweight read-only Log Agent and Web Log Viewer application with REST API",
+  "type": "module",
+  "scripts": {
+    "start:agent": "node agent/server.js",
+    "start:viewer": "node viewer/server.js",
+    "start:demo": "node demo/start-demo.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
+

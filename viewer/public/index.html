@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Log Viewer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Login View -->
+  <div id="login-view" class="login-screen hidden">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="13" y2="17"></line>
+          </svg>
+        </div>
+        <div>
+          <h1>Log Viewer</h1>
+          <p class="subtitle">Centralized Read-Only Log Console</p>
+        </div>
+      </div>
+
+      <form id="login-form" class="login-form">
+        <div class="field">
+          <label for="login-username">Username</label>
+          <input id="login-username" name="username" type="text" autocomplete="username" required placeholder="e.g. admin" />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter password" />
+        </div>
+        <div id="login-error" class="alert alert-error hidden" role="alert"></div>
+        <button id="login-submit" type="submit" class="btn btn-primary btn-full">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main App View -->
+  <div id="app-view" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-icon small" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="8" y1="13" x2="16" y2="13"></line>
+            <line x1="8" y1="17" x2="13" y2="17"></line>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title">Log Viewer</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="user-pill">
+          <span class="status-dot"></span>
+          <span id="user-display"></span>
+          <span class="pill-sep"></span>
+          <button id="btn-logout" type="button" class="btn-link">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <div class="toolbar-row selectors-row">
+        <div class="control-group source-group">
+          <label>Source</label>
+          <div class="search-input-wrap">
+            <button id="btn-config-source" type="button" class="btn btn-outline hidden" disabled title="Configure Server URL and Log Folder Path">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="7" rx="2"></rect>
+                <rect x="2" y="14" width="20" height="7" rx="2"></rect>
+                <line x1="6" y1="6.5" x2="6.01" y2="6.5"></line>
+                <line x1="6" y1="17.5" x2="6.01" y2="17.5"></line>
+              </svg>
+              <span>Server / Path</span>
+            </button>
+            <div id="tech-info-wrap" class="info-wrap">
+              <button id="btn-tech-info" type="button" class="btn-info-icon" aria-label="Supported log technologies info" aria-expanded="false" title="Supported log technologies (Auto-Detect)">
+                i
+              </button>
+              <div id="tech-info-popover" class="info-popover hidden" role="dialog" aria-label="Supported Technologies">
+                <div class="info-popover-title">Auto-Detect Log Technologies</div>
+                <p class="info-popover-sub">The viewer automatically detects and parses these formats:</p>
+                <div id="info-tech-grid" class="info-tech-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group file-group">
+          <label for="select-file">Log File</label>
+          <select id="select-file" disabled>
+            <option value="">Select log file...</option>
+          </select>
+        </div>
+
+        <div class="control-group order-group">
+          <label for="btn-sort-order">Sort Order</label>
+          <button id="btn-sort-order" type="button" class="btn btn-outline" title="Switch between Latest First and Oldest First">
+            Order: Latest First
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-row filters-row">
+        <div class="level-filters" role="group" aria-label="Filter by level">
+          <span class="filter-label">Level:</span>
+          <button type="button" class="level-chip active" data-level="ALL">ALL</button>
+          <button type="button" class="level-chip level-info" data-level="INFO">INFO</button>
+          <button type="button" class="level-chip level-error" data-level="ERROR">ERROR</button>
+          <button type="button" class="level-chip level-warn" data-level="WARN">WARN</button>
+        </div>
+
+        <div class="date-filters">
+          <div class="date-pair">
+            <label for="input-from">From</label>
+            <input id="input-from" type="date" aria-label="From date" />
+            <input id="input-from-time" type="time" step="1" aria-label="From time (optional)" title="Optional start time (defaults to 00:00:00)" />
+          </div>
+          <div class="date-pair">
+            <label for="input-to">To</label>
+            <input id="input-to" type="date" aria-label="To date" />
+            <input id="input-to-time" type="time" step="1" aria-label="To time (optional)" title="Optional end time (defaults to 23:59:59)" />
+          </div>
+          <button id="btn-search" type="button" class="btn btn-primary btn-sm">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span>Search</span>
+          </button>
+          <button id="btn-clear-filters" type="button" class="btn btn-ghost">Clear Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="error-banner" class="alert alert-error banner hidden" role="alert"></div>
+
+    <div id="status-bar" class="status-bar hidden">
+      <span id="status-meta"></span>
+      <span id="status-count"></span>
+    </div>
+
+    <!-- User-Friendly Health & Error Summary Panel -->
+    <section id="summary-panel" class="summary-panel hidden">
+      <div class="summary-bar">
+        <div class="summary-pills" id="summary-pills"></div>
+        <div class="summary-actions">
+          <button id="btn-toggle-clusters" type="button" class="btn btn-outline btn-sm hidden" title="Group repeated identical errors/warnings into deduplicated incidents">
+            Group Similar Errors
+          </button>
+          <button id="btn-toggle-errors" type="button" class="btn btn-outline btn-sm hidden">
+            Show Error Highlights
+          </button>
+        </div>
+      </div>
+      <div id="error-highlights-list" class="error-highlights-list hidden"></div>
+    </section>
+
+    <section id="clusters-panel" class="clusters-panel hidden" aria-label="Grouped error incidents">
+      <div class="clusters-top-row">
+        <div id="clusters-header" class="clusters-header"></div>
+        <button id="btn-ai-summarize" type="button" class="btn btn-outline btn-sm" title="Summarize grouped incidents using your local open-source LLM">
+          AI Incident Summary
+        </button>
+      </div>
+      <div id="clusters-ai-box" class="ai-box hidden"></div>
+      <div id="clusters-list" class="clusters-list"></div>
+    </section>
+
+    <main class="table-container" id="table-container">
+      <table class="log-table" aria-label="Log entries">
+        <thead>
+          <tr>
+            <th class="col-time">Time</th>
+            <th class="col-level">Level</th>
+            <th class="col-logger">Logger</th>
+            <th class="col-message">Message</th>
+          </tr>
+        </thead>
+        <tbody id="log-tbody">
+          <tr class="empty-row">
+            <td colspan="4">Select an application to view its log files.</td>
+          </tr>
+        </tbody>
+      </table>
+    </main>
+
+    <footer id="paging-bar" class="paging-bar hidden" aria-label="Log pagination">
+      <div id="paging-info" class="paging-info"></div>
+      <div class="pagination-controls">
+        <button id="btn-page-first" type="button" class="btn btn-outline btn-sm" title="First page (Latest)">&laquo; First</button>
+        <button id="btn-page-prev" type="button" class="btn btn-outline btn-sm" title="Previous page">&lsaquo; Prev</button>
+        <div id="page-numbers" class="page-numbers"></div>
+        <button id="btn-page-next" type="button" class="btn btn-outline btn-sm" title="Next page (Older)">Next &rsaquo;</button>
+      </div>
+      <label class="page-size-wrap">
+        <span>Rows</span>
+        <select id="select-page-size" aria-label="Rows per page">
+          <option value="25">25</option>
+          <option value="50" selected>50</option>
+          <option value="100">100</option>
+          <option value="200">200</option>
+        </select>
+      </label>
+    </footer>
+  </div>
+
+  <!-- Configure Server / Log Path Modal (Admin only) -->
+  <div id="config-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="config-title">
+    <div class="modal-panel modal-panel-sm">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <h2 id="config-title">Configure Server &amp; Log Path</h2>
+        </div>
+        <button id="btn-close-config" type="button" class="btn btn-ghost">Close</button>
+      </div>
+
+      <form id="config-form" class="modal-body">
+        <div class="field-row">
+          <label for="cfg-app-name">Application</label>
+          <input id="cfg-app-name" type="text" disabled />
+        </div>
+
+        <div class="field-row">
+          <label for="cfg-agent-url">Server / Agent URL</label>
+          <input id="cfg-agent-url" type="url" required placeholder="e.g. http://192.168.5.200:4101" class="mono" />
+        </div>
+
+        <div class="field-row">
+          <label for="cfg-agent-app-id">Agent Application ID</label>
+          <input id="cfg-agent-app-id" type="text" required placeholder="e.g. app1-dotnet" class="mono" />
+        </div>
+
+        <div class="field-row">
+          <label for="cfg-log-dir">Log Folder Path (local path or UNC share, e.g. D:\Logs\App1 or \\server\Logs\App1)</label>
+          <input id="cfg-log-dir" type="text" placeholder="e.g. D:\Applications\App1\Logs" class="mono" />
+          <span id="cfg-log-dir-hint" class="subtitle hidden"></span>
+        </div>
+
+        <div class="field-row">
+          <label for="cfg-file-pattern">File Pattern</label>
+          <input id="cfg-file-pattern" type="text" placeholder="*.log*" class="mono" />
+        </div>
+
+        <div class="field-row">
+          <label for="cfg-format-select">Technology / Log Format</label>
+          <select id="cfg-format-select">
+            <option value="auto">Auto-Detect (Any Technology)</option>
+            <option value="python">Python (logging / Django / FastAPI)</option>
+            <option value="php">PHP / Laravel (Monolog)</option>
+            <option value="php_block">PHP / Payroll Block Error Log</option>
+            <option value="nodejs">Node.js (Winston / Console)</option>
+            <option value="logfmt">Go / Ruby (Logfmt key=value)</option>
+            <option value="nginx">Nginx Error Log</option>
+            <option value="access">HTTP Access Log (Nginx / Apache)</option>
+            <option value="syslog">Linux Syslog / Systemd / DB</option>
+            <option value="dotnet">.NET (Serilog / Bracketed)</option>
+            <option value="java">Java (Logback / Log4j)</option>
+            <option value="catalina">Java Tomcat / Catalina (JULI)</option>
+            <option value="pipe">Pipe-Delimited (NLog)</option>
+            <option value="json">JSON Lines</option>
+            <option value="custom">Custom Regex Pattern</option>
+          </select>
+        </div>
+
+        <div id="cfg-custom-wrap" class="field-row hidden">
+          <label for="cfg-custom-pattern">Custom Regex Pattern (groups: time, level, thread, logger, message)</label>
+          <input id="cfg-custom-pattern" type="text" class="mono" placeholder="^(?<time>...) (?<level>...) (?<message>.*)$" />
+        </div>
+
+        <div class="field-row">
+          <label for="cfg-api-token">API Token (leave blank to keep existing token)</label>
+          <input id="cfg-api-token" type="password" autocomplete="new-password" placeholder="Enter new token only if changing servers" />
+        </div>
+
+        <div id="config-error" class="alert alert-error hidden" role="alert"></div>
+
+        <div class="modal-actions">
+          <button id="btn-cancel-config" type="button" class="btn btn-ghost">Cancel</button>
+          <button id="btn-submit-config" type="submit" class="btn btn-primary">Save &amp; Fetch Logs</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Row Detail Drawer / Modal -->
+  <div id="detail-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span id="detail-level-badge" class="badge">INFO</span>
+          <h2 id="detail-title">Log Entry Details</h2>
+        </div>
+        <button id="btn-close-detail" type="button" class="btn btn-ghost" aria-label="Close">Close</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Time</span>
+            <span id="detail-time" class="meta-value mono"></span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Thread</span>
+            <span id="detail-thread" class="meta-value mono"></span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Logger / Component</span>
+            <span id="detail-logger" class="meta-value mono"></span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Line / Source</span>
+            <span id="detail-line" class="meta-value mono"></span>
+          </div>
+        </div>
+
+        <div id="detail-insight" class="insight-card hidden">
+          <div class="insight-header">
+            <span id="detail-insight-title" class="insight-title">Error Explanation</span>
+            <button id="btn-ai-explain" type="button" class="btn btn-outline btn-sm" title="Analyze this error using local open-source LLM (Ollama / vLLM)">
+              Analyze with Open-Source AI
+            </button>
+          </div>
+          <p id="detail-insight-summary" class="insight-summary"></p>
+          <div id="detail-insight-cause" class="insight-detail hidden"></div>
+          <div id="detail-insight-where" class="insight-detail hidden"></div>
+          <div id="detail-ai-result" class="ai-box hidden"></div>
+        </div>
+
+        <div class="detail-section">
+          <div class="detail-section-header">
+            <h3>Full Message</h3>
+            <button id="btn-copy-message" type="button" class="btn btn-ghost btn-sm">Copy</button>
+          </div>
+          <pre id="detail-message" class="code-block"></pre>
+        </div>
+
+        <div id="detail-stack-section" class="detail-section hidden">
+          <div class="detail-section-header">
+            <h3>Stack Trace</h3>
+            <button id="btn-copy-stack" type="button" class="btn btn-ghost btn-sm">Copy</button>
+          </div>
+          <pre id="detail-stack" class="code-block stack-block"></pre>
+        </div>
+
+        <div id="detail-extra-section" class="detail-section hidden">
+          <div class="detail-section-header">
+            <h3>Structured Fields (JSON)</h3>
+          </div>
+          <pre id="detail-extra" class="code-block"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
+

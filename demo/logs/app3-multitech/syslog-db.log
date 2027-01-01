@@ -1,0 +1,3 @@
+Dec 17 10:16:01 db-primary postgres[4521]: INFO: checkpoint complete: wrote 128 buffers
+Dec 17 10:16:30 db-primary postgres[4521]: WARNING: replication lag exceeded 250ms on replica-2
+Dec 17 10:16:55 db-primary postgres[4521]: ERROR: deadlock detected while updating row in table invoices

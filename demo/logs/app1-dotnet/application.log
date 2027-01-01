@@ -1,0 +1,167 @@
+=== .NET 8 Billing & Orders Host Starting (Environment: Production) ===
+2026-12-16 10:00:01.015 +05:30 [INF] (1) Microsoft.Hosting.Lifetime: Application started. Press Ctrl+C to shut down.
+2026-12-16 10:00:02.040 +05:30 [DBG] (4) App1.Data.SqlConnectionPool: Initialized connection pool (MaxPoolSize=50)
+2026-12-16 10:00:07.205 +05:30 [INF] (6) App1.Controllers.OrdersController: Processed order ORD-5001 in 15ms
+2026-12-16 10:00:10.205 +05:30 [INF] (7) App1.Controllers.OrdersController: Processed order ORD-5002 in 16ms
+2026-12-16 10:00:13.095 +05:30 [DBG] (8) App1.Services.OrderValidator: Validated 4 line items for request req-3
+2026-12-16 10:00:16.205 +05:30 [INF] (9) App1.Controllers.OrdersController: Processed order ORD-5004 in 18ms
+2026-12-16 10:00:19.205 +05:30 [INF] (10) App1.Controllers.OrdersController: Processed order ORD-5005 in 19ms
+2026-12-16 10:00:22.095 +05:30 [DBG] (11) App1.Services.OrderValidator: Validated 2 line items for request req-6
+2026-12-16 10:00:25.205 +05:30 [INF] (12) App1.Controllers.OrdersController: Processed order ORD-5007 in 21ms
+2026-12-16 10:00:28.205 +05:30 [INF] (13) App1.Controllers.OrdersController: Processed order ORD-5008 in 22ms
+2026-12-16 10:00:31.095 +05:30 [DBG] (14) App1.Services.OrderValidator: Validated 5 line items for request req-9
+2026-12-16 10:00:34.512 +05:30 [WRN] (15) App1.Cache.RedisCacheProvider: Redis latency spike detected (duration=240ms)
+2026-12-16 10:00:37.205 +05:30 [INF] (16) App1.Controllers.OrdersController: Processed order ORD-5011 in 25ms
+2026-12-16 10:00:40.095 +05:30 [DBG] (5) App1.Services.OrderValidator: Validated 3 line items for request req-12
+2026-12-16 10:00:43.205 +05:30 [INF] (6) App1.Controllers.OrdersController: Processed order ORD-5013 in 27ms
+2026-12-16 10:00:46.205 +05:30 [INF] (7) App1.Controllers.OrdersController: Processed order ORD-5014 in 28ms
+2026-12-16 10:00:49.095 +05:30 [DBG] (8) App1.Services.OrderValidator: Validated 1 line items for request req-15
+2026-12-16 10:00:52.205 +05:30 [INF] (9) App1.Controllers.OrdersController: Processed order ORD-5016 in 30ms
+2026-12-16 10:00:55.205 +05:30 [INF] (10) App1.Controllers.OrdersController: Processed order ORD-5017 in 31ms
+2026-12-16 10:00:58.095 +05:30 [DBG] (11) App1.Services.OrderValidator: Validated 4 line items for request req-18
+2026-12-16 10:01:01.205 +05:30 [INF] (12) App1.Controllers.OrdersController: Processed order ORD-5019 in 33ms
+2026-12-16 10:01:04.512 +05:30 [WRN] (13) App1.Cache.RedisCacheProvider: Redis latency spike detected (duration=240ms)
+2026-12-16 10:01:07.095 +05:30 [DBG] (14) App1.Services.OrderValidator: Validated 2 line items for request req-21
+2026-12-16 10:01:10.310 +05:30 [ERR] (15) App1.Billing.PaymentGatewayClient: Payment authorization failed for invoice INV-2022
+System.InvalidOperationException: Payment gateway returned HTTP 502 BadGateway
+---> System.TimeoutException: The operation has timed out after 3000ms.
+   at App1.Billing.HttpClientWrapper.SendAsync(HttpRequestMessage req) in C:\src\App1\Billing\HttpClientWrapper.cs:line 78
+--- End of inner exception stack trace ---
+   at App1.Billing.PaymentGatewayClient.AuthorizeAsync(PaymentRequest req) in C:\src\App1\Billing\PaymentGatewayClient.cs:line 114
+   at App1.Controllers.CheckoutController.Pay(CheckoutDto dto) in C:\src\App1\Controllers\CheckoutController.cs:line 52
+2026-12-16 10:01:13.205 +05:30 [INF] (16) App1.Controllers.OrdersController: Processed order ORD-5023 in 37ms
+2026-12-16 10:01:16.095 +05:30 [DBG] (5) App1.Services.OrderValidator: Validated 5 line items for request req-24
+2026-12-16 10:01:19.205 +05:30 [INF] (6) App1.Controllers.OrdersController: Processed order ORD-5025 in 39ms
+2026-12-16 10:01:22.205 +05:30 [INF] (7) App1.Controllers.OrdersController: Processed order ORD-5026 in 40ms
+2026-12-16 10:01:25.095 +05:30 [DBG] (8) App1.Services.OrderValidator: Validated 3 line items for request req-27
+2026-12-16 10:01:28.205 +05:30 [INF] (9) App1.Controllers.OrdersController: Processed order ORD-5028 in 42ms
+2026-12-16 10:01:31.205 +05:30 [INF] (10) App1.Controllers.OrdersController: Processed order ORD-5029 in 43ms
+2026-12-16 10:01:34.512 +05:30 [WRN] (11) App1.Cache.RedisCacheProvider: Redis latency spike detected (duration=240ms)
+2026-12-16 10:01:37.205 +05:30 [INF] (12) App1.Controllers.OrdersController: Processed order ORD-5031 in 15ms
+2026-12-16 10:01:40.205 +05:30 [INF] (13) App1.Controllers.OrdersController: Processed order ORD-5032 in 16ms
+2026-12-16 10:01:43.095 +05:30 [DBG] (14) App1.Services.OrderValidator: Validated 4 line items for request req-33
+2026-12-16 10:01:46.205 +05:30 [INF] (15) App1.Controllers.OrdersController: Processed order ORD-5034 in 18ms
+2026-12-16 10:01:49.205 +05:30 [INF] (16) App1.Controllers.OrdersController: Processed order ORD-5035 in 19ms
+2026-12-16 10:01:52.095 +05:30 [DBG] (5) App1.Services.OrderValidator: Validated 2 line items for request req-36
+2026-12-16 10:01:55.205 +05:30 [INF] (6) App1.Controllers.OrdersController: Processed order ORD-5037 in 21ms
+2026-12-16 10:01:58.205 +05:30 [INF] (7) App1.Controllers.OrdersController: Processed order ORD-5038 in 22ms
+2026-12-16 10:02:01.095 +05:30 [DBG] (8) App1.Services.OrderValidator: Validated 5 line items for request req-39
+2026-12-16 10:02:04.512 +05:30 [WRN] (9) App1.Cache.RedisCacheProvider: Redis latency spike detected (duration=240ms)
+2026-12-16 10:02:07.205 +05:30 [INF] (10) App1.Controllers.OrdersController: Processed order ORD-5041 in 25ms
+2026-12-16 10:02:10.095 +05:30 [DBG] (11) App1.Services.OrderValidator: Validated 3 line items for request req-42
+2026-12-16 10:02:13.205 +05:30 [INF] (12) App1.Controllers.OrdersController: Processed order ORD-5043 in 27ms
+2026-12-16 10:02:16.310 +05:30 [ERR] (13) App1.Billing.PaymentGatewayClient: Payment authorization failed for invoice INV-2044
+System.InvalidOperationException: Payment gateway returned HTTP 502 BadGateway
+---> System.TimeoutException: The operation has timed out after 3000ms.
+   at App1.Billing.HttpClientWrapper.SendAsync(HttpRequestMessage req) in C:\src\App1\Billing\HttpClientWrapper.cs:line 78
+--- End of inner exception stack trace ---
+   at App1.Billing.PaymentGatewayClient.AuthorizeAsync(PaymentRequest req) in C:\src\App1\Billing\PaymentGatewayClient.cs:line 114
+   at App1.Controllers.CheckoutController.Pay(CheckoutDto dto) in C:\src\App1\Controllers\CheckoutController.cs:line 52
+2026-12-16 10:02:19.095 +05:30 [DBG] (14) App1.Services.OrderValidator: Validated 1 line items for request req-45
+2026-12-16 10:02:22.205 +05:30 [INF] (15) App1.Controllers.OrdersController: Processed order ORD-5046 in 30ms
+2026-12-16 10:02:25.205 +05:30 [INF] (16) App1.Controllers.OrdersController: Processed order ORD-5047 in 31ms
+2026-12-16 10:02:28.095 +05:30 [DBG] (5) App1.Services.OrderValidator: Validated 4 line items for request req-48
+2026-12-16 10:02:31.205 +05:30 [INF] (6) App1.Controllers.OrdersController: Processed order ORD-5049 in 33ms
+2026-12-16 10:02:34.512 +05:30 [WRN] (7) App1.Cache.RedisCacheProvider: Redis latency spike detected (duration=240ms)
+2026-12-16 10:02:37.095 +05:30 [DBG] (8) App1.Services.OrderValidator: Validated 2 line items for request req-51
+2026-12-16 10:02:40.205 +05:30 [INF] (9) App1.Controllers.OrdersController: Processed order ORD-5052 in 36ms
+2026-12-16 10:02:43.205 +05:30 [INF] (10) App1.Controllers.OrdersController: Processed order ORD-5053 in 37ms
+2026-12-16 10:02:46.095 +05:30 [DBG] (11) App1.Services.OrderValidator: Validated 5 line items for request req-54
+2026-12-16 10:02:49.205 +05:30 [INF] (12) App1.Controllers.OrdersController: Processed order ORD-5055 in 39ms
+2026-12-16 10:02:52.205 +05:30 [INF] (13) App1.Controllers.OrdersController: Processed order ORD-5056 in 40ms
+2026-12-16 10:02:55.095 +05:30 [DBG] (14) App1.Services.OrderValidator: Validated 3 line items for request req-57
+2026-12-16 10:02:58.205 +05:30 [INF] (15) App1.Controllers.OrdersController: Processed order ORD-5058 in 42ms
+2026-12-16 10:03:01.205 +05:30 [INF] (16) App1.Controllers.OrdersController: Processed order ORD-5059 in 43ms
+2026-12-16 10:03:04.512 +05:30 [WRN] (5) App1.Cache.RedisCacheProvider: Redis latency spike detected (duration=240ms)
+2026-12-16 10:03:07.205 +05:30 [INF] (6) App1.Controllers.OrdersController: Processed order ORD-5061 in 15ms
+2026-12-16 10:03:10.205 +05:30 [INF] (7) App1.Controllers.OrdersController: Processed order ORD-5062 in 16ms
+2026-12-16 10:03:13.095 +05:30 [DBG] (8) App1.Services.OrderValidator: Validated 4 line items for request req-63
+2026-12-16 10:03:16.205 +05:30 [INF] (9) App1.Controllers.OrdersController: Processed order ORD-5064 in 18ms
+2026-12-16 10:03:19.205 +05:30 [INF] (10) App1.Controllers.OrdersController: Processed order ORD-5065 in 19ms
+2026-12-16 10:03:22.310 +05:30 [ERR] (11) App1.Billing.PaymentGatewayClient: Payment authorization failed for invoice INV-2066
+System.InvalidOperationException: Payment gateway returned HTTP 502 BadGateway
+---> System.TimeoutException: The operation has timed out after 3000ms.
+   at App1.Billing.HttpClientWrapper.SendAsync(HttpRequestMessage req) in C:\src\App1\Billing\HttpClientWrapper.cs:line 78
+--- End of inner exception stack trace ---
+   at App1.Billing.PaymentGatewayClient.AuthorizeAsync(PaymentRequest req) in C:\src\App1\Billing\PaymentGatewayClient.cs:line 114
+   at App1.Controllers.CheckoutController.Pay(CheckoutDto dto) in C:\src\App1\Controllers\CheckoutController.cs:line 52
+2026-12-16 10:03:25.205 +05:30 [INF] (12) App1.Controllers.OrdersController: Processed order ORD-5067 in 21ms
+2026-12-16 10:03:28.205 +05:30 [INF] (13) App1.Controllers.OrdersController: Processed order ORD-5068 in 22ms
+2026-12-16 10:03:31.095 +05:30 [DBG] (14) App1.Services.OrderValidator: Validated 5 line items for request req-69
+2026-12-16 10:03:34.512 +05:30 [WRN] (15) App1.Cache.RedisCacheProvider: Redis latency spike detected (duration=240ms)
+2026-12-16 10:03:37.205 +05:30 [INF] (16) App1.Controllers.OrdersController: Processed order ORD-5071 in 25ms
+2026-12-16 10:03:40.095 +05:30 [DBG] (5) App1.Services.OrderValidator: Validated 3 line items for request req-72
+2026-12-16 10:03:43.205 +05:30 [INF] (6) App1.Controllers.OrdersController: Processed order ORD-5073 in 27ms
+2026-12-16 10:03:46.205 +05:30 [INF] (7) App1.Controllers.OrdersController: Processed order ORD-5074 in 28ms
+2026-12-16 10:03:49.095 +05:30 [DBG] (8) App1.Services.OrderValidator: Validated 1 line items for request req-75
+2026-12-16 10:03:52.205 +05:30 [INF] (9) App1.Controllers.OrdersController: Processed order ORD-5076 in 30ms
+2026-12-16 10:03:55.205 +05:30 [INF] (10) App1.Controllers.OrdersController: Processed order ORD-5077 in 31ms
+2026-12-16 10:03:58.095 +05:30 [DBG] (11) App1.Services.OrderValidator: Validated 4 line items for request req-78
+2026-12-16 10:04:01.205 +05:30 [INF] (12) App1.Controllers.OrdersController: Processed order ORD-5079 in 33ms
+2026-12-16 10:04:04.512 +05:30 [WRN] (13) App1.Cache.RedisCacheProvider: Redis latency spike detected (duration=240ms)
+2026-12-16 10:04:07.095 +05:30 [DBG] (14) App1.Services.OrderValidator: Validated 2 line items for request req-81
+2026-12-16 10:04:10.205 +05:30 [INF] (15) App1.Controllers.OrdersController: Processed order ORD-5082 in 36ms
+2026-12-16 10:04:13.205 +05:30 [INF] (16) App1.Controllers.OrdersController: Processed order ORD-5083 in 37ms
+2026-12-16 10:04:16.095 +05:30 [DBG] (5) App1.Services.OrderValidator: Validated 5 line items for request req-84
+2026-12-16 10:04:19.205 +05:30 [INF] (6) App1.Controllers.OrdersController: Processed order ORD-5085 in 39ms
+2026-12-16 10:04:22.205 +05:30 [INF] (7) App1.Controllers.OrdersController: Processed order ORD-5086 in 40ms
+2026-12-16 10:04:25.095 +05:30 [DBG] (8) App1.Services.OrderValidator: Validated 3 line items for request req-87
+2026-12-16 10:04:28.310 +05:30 [ERR] (9) App1.Billing.PaymentGatewayClient: Payment authorization failed for invoice INV-2088
+System.InvalidOperationException: Payment gateway returned HTTP 502 BadGateway
+---> System.TimeoutException: The operation has timed out after 3000ms.
+   at App1.Billing.HttpClientWrapper.SendAsync(HttpRequestMessage req) in C:\src\App1\Billing\HttpClientWrapper.cs:line 78
+--- End of inner exception stack trace ---
+   at App1.Billing.PaymentGatewayClient.AuthorizeAsync(PaymentRequest req) in C:\src\App1\Billing\PaymentGatewayClient.cs:line 114
+   at App1.Controllers.CheckoutController.Pay(CheckoutDto dto) in C:\src\App1\Controllers\CheckoutController.cs:line 52
+2026-12-16 10:04:31.205 +05:30 [INF] (10) App1.Controllers.OrdersController: Processed order ORD-5089 in 43ms
+2026-12-16 10:04:34.512 +05:30 [WRN] (11) App1.Cache.RedisCacheProvider: Redis latency spike detected (duration=240ms)
+2026-12-16 10:04:37.205 +05:30 [INF] (12) App1.Controllers.OrdersController: Processed order ORD-5091 in 15ms
+2026-12-16 10:04:40.205 +05:30 [INF] (13) App1.Controllers.OrdersController: Processed order ORD-5092 in 16ms
+2026-12-16 10:04:43.095 +05:30 [DBG] (14) App1.Services.OrderValidator: Validated 4 line items for request req-93
+2026-12-16 10:04:46.205 +05:30 [INF] (15) App1.Controllers.OrdersController: Processed order ORD-5094 in 18ms
+2026-12-16 10:04:49.205 +05:30 [INF] (16) App1.Controllers.OrdersController: Processed order ORD-5095 in 19ms
+2026-12-16 10:04:52.095 +05:30 [DBG] (5) App1.Services.OrderValidator: Validated 2 line items for request req-96
+2026-12-16 10:04:55.205 +05:30 [INF] (6) App1.Controllers.OrdersController: Processed order ORD-5097 in 21ms
+2026-12-16 10:04:58.205 +05:30 [INF] (7) App1.Controllers.OrdersController: Processed order ORD-5098 in 22ms
+2026-12-16 10:05:01.095 +05:30 [DBG] (8) App1.Services.OrderValidator: Validated 5 line items for request req-99
+2026-12-16 10:05:04.512 +05:30 [WRN] (9) App1.Cache.RedisCacheProvider: Redis latency spike detected (duration=240ms)
+2026-12-16 10:05:07.205 +05:30 [INF] (10) App1.Controllers.OrdersController: Processed order ORD-5101 in 25ms
+2026-12-16 10:05:10.095 +05:30 [DBG] (11) App1.Services.OrderValidator: Validated 3 line items for request req-102
+2026-12-16 10:05:13.205 +05:30 [INF] (12) App1.Controllers.OrdersController: Processed order ORD-5103 in 27ms
+2026-12-16 10:05:16.205 +05:30 [INF] (13) App1.Controllers.OrdersController: Processed order ORD-5104 in 28ms
+2026-12-16 10:05:19.095 +05:30 [DBG] (14) App1.Services.OrderValidator: Validated 1 line items for request req-105
+2026-12-16 10:05:22.205 +05:30 [INF] (15) App1.Controllers.OrdersController: Processed order ORD-5106 in 30ms
+2026-12-16 10:05:25.205 +05:30 [INF] (16) App1.Controllers.OrdersController: Processed order ORD-5107 in 31ms
+2026-12-16 10:05:28.095 +05:30 [DBG] (5) App1.Services.OrderValidator: Validated 4 line items for request req-108
+2026-12-16 10:05:31.205 +05:30 [INF] (6) App1.Controllers.OrdersController: Processed order ORD-5109 in 33ms
+2026-12-16 10:05:34.310 +05:30 [ERR] (7) App1.Billing.PaymentGatewayClient: Payment authorization failed for invoice INV-2110
+System.InvalidOperationException: Payment gateway returned HTTP 502 BadGateway
+---> System.TimeoutException: The operation has timed out after 3000ms.
+   at App1.Billing.HttpClientWrapper.SendAsync(HttpRequestMessage req) in C:\src\App1\Billing\HttpClientWrapper.cs:line 78
+--- End of inner exception stack trace ---
+   at App1.Billing.PaymentGatewayClient.AuthorizeAsync(PaymentRequest req) in C:\src\App1\Billing\PaymentGatewayClient.cs:line 114
+   at App1.Controllers.CheckoutController.Pay(CheckoutDto dto) in C:\src\App1\Controllers\CheckoutController.cs:line 52
+2026-12-16 10:05:37.095 +05:30 [DBG] (8) App1.Services.OrderValidator: Validated 2 line items for request req-111
+2026-12-16 10:05:40.205 +05:30 [INF] (9) App1.Controllers.OrdersController: Processed order ORD-5112 in 36ms
+2026-12-16 10:05:43.205 +05:30 [INF] (10) App1.Controllers.OrdersController: Processed order ORD-5113 in 37ms
+2026-12-16 10:05:46.095 +05:30 [DBG] (11) App1.Services.OrderValidator: Validated 5 line items for request req-114
+2026-12-16 10:05:49.205 +05:30 [INF] (12) App1.Controllers.OrdersController: Processed order ORD-5115 in 39ms
+2026-12-16 10:05:52.205 +05:30 [INF] (13) App1.Controllers.OrdersController: Processed order ORD-5116 in 40ms
+2026-12-16 10:05:55.095 +05:30 [DBG] (14) App1.Services.OrderValidator: Validated 3 line items for request req-117
+2026-12-16 10:05:58.205 +05:30 [INF] (15) App1.Controllers.OrdersController: Processed order ORD-5118 in 42ms
+2026-12-16 10:06:01.205 +05:30 [INF] (16) App1.Controllers.OrdersController: Processed order ORD-5119 in 43ms
+2026-12-16 10:06:04.512 +05:30 [WRN] (5) App1.Cache.RedisCacheProvider: Redis latency spike detected (duration=240ms)
+2026-12-16 10:06:07.205 +05:30 [INF] (6) App1.Controllers.OrdersController: Processed order ORD-5121 in 15ms
+2026-12-16 10:06:10.205 +05:30 [INF] (7) App1.Controllers.OrdersController: Processed order ORD-5122 in 16ms
+2026-12-16 10:06:13.095 +05:30 [DBG] (8) App1.Services.OrderValidator: Validated 4 line items for request req-123
+2026-12-16 10:06:16.205 +05:30 [INF] (9) App1.Controllers.OrdersController: Processed order ORD-5124 in 18ms
+2026-12-16 10:06:19.205 +05:30 [INF] (10) App1.Controllers.OrdersController: Processed order ORD-5125 in 19ms
+2026-12-16 10:06:22.095 +05:30 [DBG] (11) App1.Services.OrderValidator: Validated 2 line items for request req-126
+2026-12-16 10:06:25.205 +05:30 [INF] (12) App1.Controllers.OrdersController: Processed order ORD-5127 in 21ms
+2026-12-16 10:06:28.205 +05:30 [INF] (13) App1.Controllers.OrdersController: Processed order ORD-5128 in 22ms
+2026-12-16 10:06:31.095 +05:30 [DBG] (14) App1.Services.OrderValidator: Validated 5 line items for request req-129
+2026-12-16 10:06:34.512 +05:30 [WRN] (15) App1.Cache.RedisCacheProvider: Redis latency spike detected (duration=240ms)
+Raw GC diagnostic output: Gen0=12 Gen1=2 Gen2=0 (unstructured stdout)
+2026-12-16 10:06:55.700 +05:30 [ERR] (19) App1.Controllers.InvoiceController: Failed to generate PDF invoice
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at App1.Pdf.InvoiceRenderer.Render(InvoiceModel model) in C:\src\App1\Pdf\InvoiceRenderer.cs:line 41

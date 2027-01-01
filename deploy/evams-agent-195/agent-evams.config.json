@@ -1,0 +1,17 @@
+{
+  "host": "0.0.0.0",
+  "port": 4103,
+  "apiToken": "evams-195-agent-token",
+  "apps": [
+    {
+      "id": "evams",
+      "name": "EVAMS Application (192.168.5.195)",
+      "logDir": "D:\\evams\\logs",
+      "filePattern": "*.log*,*.txt*",
+      "format": {
+        "type": "auto"
+      }
+    }
+  ]
+}
+

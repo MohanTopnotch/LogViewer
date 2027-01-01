@@ -1,0 +1,35 @@
+{
+  "host": "192.168.5.194",
+  "port": 4102,
+  "apiToken": "pilot-agent-2-token-demo",
+  "apps": [
+    {
+      "id": "app2-java",
+      "name": "App 2 - Java Application",
+      "logDir": "./logs/app2-java",
+      "filePattern": "*.log*,*.txt*",
+      "format": {
+        "type": "regex",
+        "pattern": "^(?<time>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?)\\s+(?<level>[A-Z]+)\\s+\\[(?<thread>[^\\]]+)\\]\\s+(?<logger>[\\w.$]+)\\s+-\\s+(?<message>.*)$"
+      }
+    },
+    {
+      "id": "app2-json",
+      "name": "App 2 - Java JSON Service",
+      "logDir": "./logs/app2-json",
+      "filePattern": "*.log*,*.txt*",
+      "format": {
+        "type": "json"
+      }
+    },
+    {
+      "id": "app3-multitech",
+      "name": "Other Technologies (Python / PHP / Go / Nginx / Node / Syslog)",
+      "logDir": "D:\\logstiru\\logs\\Tomcat 8.0logs",
+      "filePattern": "*.log*,*.txt*",
+      "format": {
+        "type": "auto"
+      }
+    }
+  ]
+}

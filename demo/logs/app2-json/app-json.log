@@ -1,0 +1,36 @@
+RAW_STDOUT: JSON service startup banner (unparsed line)
+{"timestamp":"2026-12-16T04:30:08.000Z","level":"INFO","thread":"http-nio-1","logger":"UserService","message":"Structured event #1 processed","latencyMs":11}
+{"timestamp":"2026-12-16T04:30:16.000Z","level":"INFO","thread":"http-nio-2","logger":"UserService","message":"Structured event #2 processed","latencyMs":12}
+{"timestamp":"2026-12-16T04:30:24.000Z","level":"DEBUG","thread":"http-nio-3","logger":"UserService","message":"Structured event #3 processed","latencyMs":13}
+{"timestamp":"2026-12-16T04:30:32.000Z","level":"INFO","thread":"http-nio-0","logger":"UserService","message":"Structured event #4 processed","latencyMs":14}
+{"timestamp":"2026-12-16T04:30:40.000Z","level":"WARN","thread":"http-nio-1","logger":"UserService","message":"Structured event #5 processed","latencyMs":15}
+{"timestamp":"2026-12-16T04:30:48.000Z","level":"DEBUG","thread":"http-nio-2","logger":"UserService","message":"Structured event #6 processed","latencyMs":16}
+{"timestamp":"2026-12-16T04:30:56.000Z","level":"INFO","thread":"http-nio-3","logger":"UserService","message":"Structured event #7 processed","latencyMs":17}
+{"timestamp":"2026-12-16T04:31:04.000Z","level":"INFO","thread":"http-nio-0","logger":"UserService","message":"Structured event #8 processed","latencyMs":18}
+{"timestamp":"2026-12-16T04:31:12.000Z","level":"DEBUG","thread":"http-nio-1","logger":"UserService","message":"Structured event #9 processed","latencyMs":19}
+{"timestamp":"2026-12-16T04:31:20.000Z","level":"ERROR","thread":"http-nio-2","logger":"PaymentService","message":"JSON payment failure on attempt #10","stackTrace":"java.lang.RuntimeException: Connection timeout\n    at PaymentService.process(PaymentService.java:45)","orderId":"ORD-10"}
+{"timestamp":"2026-12-16T04:31:28.000Z","level":"INFO","thread":"http-nio-3","logger":"UserService","message":"Structured event #11 processed","latencyMs":21}
+{"timestamp":"2026-12-16T04:31:36.000Z","level":"DEBUG","thread":"http-nio-0","logger":"UserService","message":"Structured event #12 processed","latencyMs":22}
+{"timestamp":"2026-12-16T04:31:44.000Z","level":"INFO","thread":"http-nio-1","logger":"UserService","message":"Structured event #13 processed","latencyMs":23}
+{"timestamp":"2026-12-16T04:31:52.000Z","level":"INFO","thread":"http-nio-2","logger":"UserService","message":"Structured event #14 processed","latencyMs":24}
+{"timestamp":"2026-12-16T04:32:00.000Z","level":"WARN","thread":"http-nio-3","logger":"UserService","message":"Structured event #15 processed","latencyMs":25}
+{"timestamp":"2026-12-16T04:32:08.000Z","level":"INFO","thread":"http-nio-0","logger":"UserService","message":"Structured event #16 processed","latencyMs":26}
+{"timestamp":"2026-12-16T04:32:16.000Z","level":"INFO","thread":"http-nio-1","logger":"UserService","message":"Structured event #17 processed","latencyMs":27}
+{"timestamp":"2026-12-16T04:32:24.000Z","level":"DEBUG","thread":"http-nio-2","logger":"UserService","message":"Structured event #18 processed","latencyMs":28}
+{"timestamp":"2026-12-16T04:32:32.000Z","level":"INFO","thread":"http-nio-3","logger":"UserService","message":"Structured event #19 processed","latencyMs":29}
+{"timestamp":"2026-12-16T04:32:40.000Z","level":"ERROR","thread":"http-nio-0","logger":"PaymentService","message":"JSON payment failure on attempt #20","stackTrace":"java.lang.RuntimeException: Connection timeout\n    at PaymentService.process(PaymentService.java:45)","orderId":"ORD-20"}
+{"timestamp":"2026-12-16T04:32:48.000Z","level":"DEBUG","thread":"http-nio-1","logger":"UserService","message":"Structured event #21 processed","latencyMs":11}
+{"timestamp":"2026-12-16T04:32:56.000Z","level":"INFO","thread":"http-nio-2","logger":"UserService","message":"Structured event #22 processed","latencyMs":12}
+{"timestamp":"2026-12-16T04:33:04.000Z","level":"INFO","thread":"http-nio-3","logger":"UserService","message":"Structured event #23 processed","latencyMs":13}
+{"timestamp":"2026-12-16T04:33:12.000Z","level":"DEBUG","thread":"http-nio-0","logger":"UserService","message":"Structured event #24 processed","latencyMs":14}
+{"timestamp":"2026-12-16T04:33:20.000Z","level":"WARN","thread":"http-nio-1","logger":"UserService","message":"Structured event #25 processed","latencyMs":15}
+{"timestamp":"2026-12-16T04:33:28.000Z","level":"INFO","thread":"http-nio-2","logger":"UserService","message":"Structured event #26 processed","latencyMs":16}
+{"timestamp":"2026-12-16T04:33:36.000Z","level":"DEBUG","thread":"http-nio-3","logger":"UserService","message":"Structured event #27 processed","latencyMs":17}
+{"timestamp":"2026-12-16T04:33:44.000Z","level":"INFO","thread":"http-nio-0","logger":"UserService","message":"Structured event #28 processed","latencyMs":18}
+{"timestamp":"2026-12-16T04:33:52.000Z","level":"INFO","thread":"http-nio-1","logger":"UserService","message":"Structured event #29 processed","latencyMs":19}
+{"timestamp":"2026-12-16T04:34:00.000Z","level":"ERROR","thread":"http-nio-2","logger":"PaymentService","message":"JSON payment failure on attempt #30","stackTrace":"java.lang.RuntimeException: Connection timeout\n    at PaymentService.process(PaymentService.java:45)","orderId":"ORD-30"}
+{"timestamp":"2026-12-16T04:34:08.000Z","level":"INFO","thread":"http-nio-3","logger":"UserService","message":"Structured event #31 processed","latencyMs":21}
+{"timestamp":"2026-12-16T04:34:16.000Z","level":"INFO","thread":"http-nio-0","logger":"UserService","message":"Structured event #32 processed","latencyMs":22}
+{"timestamp":"2026-12-16T04:34:24.000Z","level":"DEBUG","thread":"http-nio-1","logger":"UserService","message":"Structured event #33 processed","latencyMs":23}
+{"timestamp":"2026-12-16T04:34:32.000Z","level":"INFO","thread":"http-nio-2","logger":"UserService","message":"Structured event #34 processed","latencyMs":24}
+{"timestamp":"2026-12-16T04:34:40.000Z","level":"WARN","thread":"http-nio-3","logger":"UserService","message":"Structured event #35 processed","latencyMs":25}

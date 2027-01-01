@@ -1,0 +1,27 @@
+{
+  "host": "127.0.0.1",
+  "port": 4101,
+  "apiToken": "replace-with-strong-random-token",
+  "apps": [
+    {
+      "id": "my-java-app",
+      "name": "My Java Application",
+      "logDir": "/var/log/my-java-app",
+      "filePattern": "*.log*",
+      "format": {
+        "type": "regex",
+        "pattern": "^(?<time>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}[.,]\\d{3})\\s+(?<level>[A-Z]+)\\s+\\[(?<thread>[^\\]]+)\\]\\s+(?<logger>[\\w.$]+)\\s+-\\s+(?<message>.*)$"
+      }
+    },
+    {
+      "id": "my-node-json-app",
+      "name": "My JSON Service",
+      "logDir": "/var/log/my-node-app",
+      "filePattern": "*.log*",
+      "format": {
+        "type": "json"
+      }
+    }
+  ]
+}
+

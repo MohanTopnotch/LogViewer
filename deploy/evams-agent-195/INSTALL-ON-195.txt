@@ -1,0 +1,20 @@
+EVAMS Log Agent Setup for Server 192.168.5.195
+==============================================
+
+1. Copy this entire "evams-agent-195" folder to server 192.168.5.195
+   (requires Node.js 20+ installed on 192.168.5.195).
+
+2. Open "agent-evams.config.json" and update "logDir" to the actual folder
+   where EVAMS writes its log files on 192.168.5.195
+   (keep double backslashes in JSON, e.g. "D:\\Tomcat\\logs" or "C:\\evams\\logs").
+
+3. Double-click "start-evams-agent.bat" (or run: node agent/server.js --config agent-evams.config.json)
+   and allow inbound TCP port 4103 in Windows Firewall on 192.168.5.195.
+
+4. On your Log Viewer (http://192.168.5.194:4000):
+   - Click "Server / Path"
+   - Server / Agent URL : http://192.168.5.195:4103
+   - Agent Application ID: evams
+   - API Token          : evams-195-agent-token
+   - Click "Save & Fetch Logs"
+

@@ -1,0 +1,5 @@
+2026-12-17T10:15:01.100Z [info] [gateway-api]: Express server started on port 3000
+2026-12-17T10:15:25.250Z [warn] [rate-limiter]: Client 192.168.5.44 exceeded 80% quota
+2026-12-17T10:15:40.780Z [error] [auth-proxy]: Upstream JWT endpoint unreachable
+Error: connect ECONNREFUSED 10.0.1.12:8080
+    at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1595:16)

@@ -1,0 +1,3 @@
+2026/12/17 10:11:01 [notice] 1042#0: using the "epoll" event method
+2026/12/17 10:12:15 [warn] 1042#0: *89 an upstream response is buffered to a temporary file /var/cache/nginx/proxy_temp/1
+2026/12/17 10:13:44 [error] 1042#0: *92 upstream timed out (110: Connection timed out) while reading response header from upstream, client: 192.168.5.44, server: api.local, request: "POST /api/pay HTTP/1.1"

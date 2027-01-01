@@ -1,0 +1,175 @@
+=== Apache Tomcat / Spring Boot App 2 Starting ===
+2026-12-16 10:00:01.020 INFO  [main] com.acme.app2.Application - Starting Java App 2 on port 8080
+2026-12-16 10:00:02.080 DEBUG [main] com.acme.app2.HikariPool - HikariPool-1 - Starting...
+2026-12-16 10:00:08.180 INFO  [Thread-2] UserService - User login successful (user_1)
+2026-12-16 10:00:11.180 INFO  [Thread-3] UserService - User login successful (user_2)
+2026-12-16 10:00:14.180 INFO  [Thread-4] UserService - User login successful (user_3)
+2026-12-16 10:00:17.110 DEBUG [Thread-5] CacheService - Cache hit for key user:4
+2026-12-16 10:00:20.180 INFO  [Thread-6] UserService - User login successful (user_5)
+2026-12-16 10:00:23.180 INFO  [Thread-7] UserService - User login successful (user_6)
+2026-12-16 10:00:26.180 INFO  [Thread-8] UserService - User login successful (user_7)
+2026-12-16 10:00:29.110 DEBUG [Thread-1] CacheService - Cache hit for key user:8
+2026-12-16 10:00:32.250 WARN  [Thread-2] InventoryService - Stock low for product SKU-109
+2026-12-16 10:00:35.180 INFO  [Thread-3] UserService - User login successful (user_10)
+2026-12-16 10:00:38.180 INFO  [Thread-4] UserService - User login successful (user_11)
+2026-12-16 10:00:41.110 DEBUG [Thread-5] CacheService - Cache hit for key user:12
+2026-12-16 10:00:44.180 INFO  [Thread-6] UserService - User login successful (user_13)
+2026-12-16 10:00:47.180 INFO  [Thread-7] UserService - User login successful (user_14)
+2026-12-16 10:00:50.180 INFO  [Thread-8] UserService - User login successful (user_15)
+2026-12-16 10:00:53.110 DEBUG [Thread-1] CacheService - Cache hit for key user:16
+2026-12-16 10:00:56.180 INFO  [Thread-2] UserService - User login successful (user_17)
+2026-12-16 10:00:59.250 WARN  [Thread-3] InventoryService - Stock low for product SKU-108
+2026-12-16 10:01:02.180 INFO  [Thread-4] UserService - User login successful (user_19)
+2026-12-16 10:01:05.400 ERROR [Thread-5] PaymentService - Payment failed for txn TX-9020
+java.lang.RuntimeException: Connection timeout
+    at PaymentService.process(PaymentService.java:45)
+    at PaymentController.pay(PaymentController.java:20)
+Caused by: java.net.SocketTimeoutException: Read timed out
+    at java.base/java.net.SocketInputStream.read(SocketInputStream.java:186)
+... 11 more
+2026-12-16 10:01:08.180 INFO  [Thread-6] UserService - User login successful (user_21)
+2026-12-16 10:01:11.180 INFO  [Thread-7] UserService - User login successful (user_22)
+2026-12-16 10:01:14.180 INFO  [Thread-8] UserService - User login successful (user_23)
+2026-12-16 10:01:17.110 DEBUG [Thread-1] CacheService - Cache hit for key user:24
+2026-12-16 10:01:20.180 INFO  [Thread-2] UserService - User login successful (user_0)
+2026-12-16 10:01:23.180 INFO  [Thread-3] UserService - User login successful (user_1)
+2026-12-16 10:01:26.250 WARN  [Thread-4] InventoryService - Stock low for product SKU-107
+2026-12-16 10:01:29.110 DEBUG [Thread-5] CacheService - Cache hit for key user:3
+2026-12-16 10:01:32.180 INFO  [Thread-6] UserService - User login successful (user_4)
+2026-12-16 10:01:35.180 INFO  [Thread-7] UserService - User login successful (user_5)
+2026-12-16 10:01:38.180 INFO  [Thread-8] UserService - User login successful (user_6)
+2026-12-16 10:01:41.110 DEBUG [Thread-1] CacheService - Cache hit for key user:7
+2026-12-16 10:01:44.180 INFO  [Thread-2] UserService - User login successful (user_8)
+2026-12-16 10:01:47.180 INFO  [Thread-3] UserService - User login successful (user_9)
+2026-12-16 10:01:50.180 INFO  [Thread-4] UserService - User login successful (user_10)
+2026-12-16 10:01:53.250 WARN  [Thread-5] InventoryService - Stock low for product SKU-106
+2026-12-16 10:01:56.180 INFO  [Thread-6] UserService - User login successful (user_12)
+2026-12-16 10:01:59.180 INFO  [Thread-7] UserService - User login successful (user_13)
+2026-12-16 10:02:02.180 INFO  [Thread-8] UserService - User login successful (user_14)
+2026-12-16 10:02:05.400 ERROR [Thread-1] PaymentService - Payment failed for txn TX-9040
+java.lang.RuntimeException: Connection timeout
+    at PaymentService.process(PaymentService.java:45)
+    at PaymentController.pay(PaymentController.java:20)
+Caused by: java.net.SocketTimeoutException: Read timed out
+    at java.base/java.net.SocketInputStream.read(SocketInputStream.java:186)
+... 11 more
+2026-12-16 10:02:08.180 INFO  [Thread-2] UserService - User login successful (user_16)
+2026-12-16 10:02:11.180 INFO  [Thread-3] UserService - User login successful (user_17)
+2026-12-16 10:02:14.180 INFO  [Thread-4] UserService - User login successful (user_18)
+2026-12-16 10:02:17.110 DEBUG [Thread-5] CacheService - Cache hit for key user:19
+2026-12-16 10:02:20.250 WARN  [Thread-6] InventoryService - Stock low for product SKU-105
+2026-12-16 10:02:23.180 INFO  [Thread-7] UserService - User login successful (user_21)
+2026-12-16 10:02:26.180 INFO  [Thread-8] UserService - User login successful (user_22)
+2026-12-16 10:02:29.110 DEBUG [Thread-1] CacheService - Cache hit for key user:23
+2026-12-16 10:02:32.180 INFO  [Thread-2] UserService - User login successful (user_24)
+2026-12-16 10:02:35.180 INFO  [Thread-3] UserService - User login successful (user_0)
+2026-12-16 10:02:38.180 INFO  [Thread-4] UserService - User login successful (user_1)
+2026-12-16 10:02:41.110 DEBUG [Thread-5] CacheService - Cache hit for key user:2
+2026-12-16 10:02:44.180 INFO  [Thread-6] UserService - User login successful (user_3)
+2026-12-16 10:02:47.250 WARN  [Thread-7] InventoryService - Stock low for product SKU-104
+2026-12-16 10:02:50.180 INFO  [Thread-8] UserService - User login successful (user_5)
+2026-12-16 10:02:53.110 DEBUG [Thread-1] CacheService - Cache hit for key user:6
+2026-12-16 10:02:56.180 INFO  [Thread-2] UserService - User login successful (user_7)
+2026-12-16 10:02:59.180 INFO  [Thread-3] UserService - User login successful (user_8)
+2026-12-16 10:03:02.180 INFO  [Thread-4] UserService - User login successful (user_9)
+2026-12-16 10:03:05.400 ERROR [Thread-5] PaymentService - Payment failed for txn TX-9060
+java.lang.RuntimeException: Connection timeout
+    at PaymentService.process(PaymentService.java:45)
+    at PaymentController.pay(PaymentController.java:20)
+Caused by: java.net.SocketTimeoutException: Read timed out
+    at java.base/java.net.SocketInputStream.read(SocketInputStream.java:186)
+... 11 more
+2026-12-16 10:03:08.180 INFO  [Thread-6] UserService - User login successful (user_11)
+2026-12-16 10:03:11.180 INFO  [Thread-7] UserService - User login successful (user_12)
+2026-12-16 10:03:14.250 WARN  [Thread-8] InventoryService - Stock low for product SKU-103
+2026-12-16 10:03:17.110 DEBUG [Thread-1] CacheService - Cache hit for key user:14
+2026-12-16 10:03:20.180 INFO  [Thread-2] UserService - User login successful (user_15)
+2026-12-16 10:03:23.180 INFO  [Thread-3] UserService - User login successful (user_16)
+2026-12-16 10:03:26.180 INFO  [Thread-4] UserService - User login successful (user_17)
+2026-12-16 10:03:29.110 DEBUG [Thread-5] CacheService - Cache hit for key user:18
+2026-12-16 10:03:32.180 INFO  [Thread-6] UserService - User login successful (user_19)
+2026-12-16 10:03:35.180 INFO  [Thread-7] UserService - User login successful (user_20)
+2026-12-16 10:03:38.180 INFO  [Thread-8] UserService - User login successful (user_21)
+2026-12-16 10:03:41.250 WARN  [Thread-1] InventoryService - Stock low for product SKU-102
+2026-12-16 10:03:44.180 INFO  [Thread-2] UserService - User login successful (user_23)
+2026-12-16 10:03:47.180 INFO  [Thread-3] UserService - User login successful (user_24)
+2026-12-16 10:03:50.180 INFO  [Thread-4] UserService - User login successful (user_0)
+2026-12-16 10:03:53.110 DEBUG [Thread-5] CacheService - Cache hit for key user:1
+2026-12-16 10:03:56.180 INFO  [Thread-6] UserService - User login successful (user_2)
+2026-12-16 10:03:59.180 INFO  [Thread-7] UserService - User login successful (user_3)
+2026-12-16 10:04:02.180 INFO  [Thread-8] UserService - User login successful (user_4)
+2026-12-16 10:04:05.400 ERROR [Thread-1] PaymentService - Payment failed for txn TX-9080
+java.lang.RuntimeException: Connection timeout
+    at PaymentService.process(PaymentService.java:45)
+    at PaymentController.pay(PaymentController.java:20)
+Caused by: java.net.SocketTimeoutException: Read timed out
+    at java.base/java.net.SocketInputStream.read(SocketInputStream.java:186)
+... 11 more
+2026-12-16 10:04:08.250 WARN  [Thread-2] InventoryService - Stock low for product SKU-101
+2026-12-16 10:04:11.180 INFO  [Thread-3] UserService - User login successful (user_7)
+2026-12-16 10:04:14.180 INFO  [Thread-4] UserService - User login successful (user_8)
+2026-12-16 10:04:17.110 DEBUG [Thread-5] CacheService - Cache hit for key user:9
+2026-12-16 10:04:20.180 INFO  [Thread-6] UserService - User login successful (user_10)
+2026-12-16 10:04:23.180 INFO  [Thread-7] UserService - User login successful (user_11)
+2026-12-16 10:04:26.180 INFO  [Thread-8] UserService - User login successful (user_12)
+2026-12-16 10:04:29.110 DEBUG [Thread-1] CacheService - Cache hit for key user:13
+2026-12-16 10:04:32.180 INFO  [Thread-2] UserService - User login successful (user_14)
+2026-12-16 10:04:35.250 WARN  [Thread-3] InventoryService - Stock low for product SKU-100
+2026-12-16 10:04:38.180 INFO  [Thread-4] UserService - User login successful (user_16)
+2026-12-16 10:04:41.110 DEBUG [Thread-5] CacheService - Cache hit for key user:17
+2026-12-16 10:04:44.180 INFO  [Thread-6] UserService - User login successful (user_18)
+2026-12-16 10:04:47.180 INFO  [Thread-7] UserService - User login successful (user_19)
+2026-12-16 10:04:50.180 INFO  [Thread-8] UserService - User login successful (user_20)
+2026-12-16 10:04:53.110 DEBUG [Thread-1] CacheService - Cache hit for key user:21
+2026-12-16 10:04:56.180 INFO  [Thread-2] UserService - User login successful (user_22)
+2026-12-16 10:04:59.180 INFO  [Thread-3] UserService - User login successful (user_23)
+2026-12-16 10:05:02.250 WARN  [Thread-4] InventoryService - Stock low for product SKU-109
+2026-12-16 10:05:05.400 ERROR [Thread-5] PaymentService - Payment failed for txn TX-9100
+java.lang.RuntimeException: Connection timeout
+    at PaymentService.process(PaymentService.java:45)
+    at PaymentController.pay(PaymentController.java:20)
+Caused by: java.net.SocketTimeoutException: Read timed out
+    at java.base/java.net.SocketInputStream.read(SocketInputStream.java:186)
+... 11 more
+2026-12-16 10:05:08.180 INFO  [Thread-6] UserService - User login successful (user_1)
+2026-12-16 10:05:11.180 INFO  [Thread-7] UserService - User login successful (user_2)
+2026-12-16 10:05:14.180 INFO  [Thread-8] UserService - User login successful (user_3)
+2026-12-16 10:05:17.110 DEBUG [Thread-1] CacheService - Cache hit for key user:4
+2026-12-16 10:05:20.180 INFO  [Thread-2] UserService - User login successful (user_5)
+2026-12-16 10:05:23.180 INFO  [Thread-3] UserService - User login successful (user_6)
+2026-12-16 10:05:26.180 INFO  [Thread-4] UserService - User login successful (user_7)
+2026-12-16 10:05:29.250 WARN  [Thread-5] InventoryService - Stock low for product SKU-108
+2026-12-16 10:05:32.180 INFO  [Thread-6] UserService - User login successful (user_9)
+2026-12-16 10:05:35.180 INFO  [Thread-7] UserService - User login successful (user_10)
+2026-12-16 10:05:38.180 INFO  [Thread-8] UserService - User login successful (user_11)
+2026-12-16 10:05:41.110 DEBUG [Thread-1] CacheService - Cache hit for key user:12
+2026-12-16 10:05:44.180 INFO  [Thread-2] UserService - User login successful (user_13)
+2026-12-16 10:05:47.180 INFO  [Thread-3] UserService - User login successful (user_14)
+2026-12-16 10:05:50.180 INFO  [Thread-4] UserService - User login successful (user_15)
+2026-12-16 10:05:53.110 DEBUG [Thread-5] CacheService - Cache hit for key user:16
+2026-12-16 10:05:56.250 WARN  [Thread-6] InventoryService - Stock low for product SKU-107
+2026-12-16 10:05:59.180 INFO  [Thread-7] UserService - User login successful (user_18)
+2026-12-16 10:06:02.180 INFO  [Thread-8] UserService - User login successful (user_19)
+2026-12-16 10:06:05.400 ERROR [Thread-1] PaymentService - Payment failed for txn TX-9120
+java.lang.RuntimeException: Connection timeout
+    at PaymentService.process(PaymentService.java:45)
+    at PaymentController.pay(PaymentController.java:20)
+Caused by: java.net.SocketTimeoutException: Read timed out
+    at java.base/java.net.SocketInputStream.read(SocketInputStream.java:186)
+... 11 more
+2026-12-16 10:06:08.180 INFO  [Thread-2] UserService - User login successful (user_21)
+2026-12-16 10:06:11.180 INFO  [Thread-3] UserService - User login successful (user_22)
+2026-12-16 10:06:14.180 INFO  [Thread-4] UserService - User login successful (user_23)
+2026-12-16 10:06:17.110 DEBUG [Thread-5] CacheService - Cache hit for key user:24
+2026-12-16 10:06:20.180 INFO  [Thread-6] UserService - User login successful (user_0)
+2026-12-16 10:06:23.250 WARN  [Thread-7] InventoryService - Stock low for product SKU-106
+2026-12-16 10:06:26.180 INFO  [Thread-8] UserService - User login successful (user_2)
+2026-12-16 10:06:29.110 DEBUG [Thread-1] CacheService - Cache hit for key user:3
+2026-12-16 10:06:32.180 INFO  [Thread-2] UserService - User login successful (user_4)
+2026-12-16 10:06:35.180 INFO  [Thread-3] UserService - User login successful (user_5)
+Unformatted JVM stdout line: [GC (Allocation Failure) 128M->42M(512M), 0.0112 secs]
+2026-12-16 10:07:00.500 ERROR [Thread-1] PaymentService - Payment failed
+java.lang.RuntimeException: Connection timeout
+    at PaymentService.process(PaymentService.java:45)
+    at PaymentController.pay(PaymentController.java:20)
+2026-12-16 10:07:05.100 INFO  [Thread-2] UserService - User login successful

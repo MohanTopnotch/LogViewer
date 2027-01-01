@@ -1,0 +1,38 @@
+2026-12-16 10:01:10.310 +05:30 [ERR] (15) App1.Billing.PaymentGatewayClient: Payment authorization failed for invoice INV-2022
+System.InvalidOperationException: Payment gateway returned HTTP 502 BadGateway
+---> System.TimeoutException: The operation has timed out after 3000ms.
+   at App1.Billing.HttpClientWrapper.SendAsync(HttpRequestMessage req) in C:\src\App1\Billing\HttpClientWrapper.cs:line 78
+--- End of inner exception stack trace ---
+   at App1.Billing.PaymentGatewayClient.AuthorizeAsync(PaymentRequest req) in C:\src\App1\Billing\PaymentGatewayClient.cs:line 114
+   at App1.Controllers.CheckoutController.Pay(CheckoutDto dto) in C:\src\App1\Controllers\CheckoutController.cs:line 52
+2026-12-16 10:02:16.310 +05:30 [ERR] (13) App1.Billing.PaymentGatewayClient: Payment authorization failed for invoice INV-2044
+System.InvalidOperationException: Payment gateway returned HTTP 502 BadGateway
+---> System.TimeoutException: The operation has timed out after 3000ms.
+   at App1.Billing.HttpClientWrapper.SendAsync(HttpRequestMessage req) in C:\src\App1\Billing\HttpClientWrapper.cs:line 78
+--- End of inner exception stack trace ---
+   at App1.Billing.PaymentGatewayClient.AuthorizeAsync(PaymentRequest req) in C:\src\App1\Billing\PaymentGatewayClient.cs:line 114
+   at App1.Controllers.CheckoutController.Pay(CheckoutDto dto) in C:\src\App1\Controllers\CheckoutController.cs:line 52
+2026-12-16 10:03:22.310 +05:30 [ERR] (11) App1.Billing.PaymentGatewayClient: Payment authorization failed for invoice INV-2066
+System.InvalidOperationException: Payment gateway returned HTTP 502 BadGateway
+---> System.TimeoutException: The operation has timed out after 3000ms.
+   at App1.Billing.HttpClientWrapper.SendAsync(HttpRequestMessage req) in C:\src\App1\Billing\HttpClientWrapper.cs:line 78
+--- End of inner exception stack trace ---
+   at App1.Billing.PaymentGatewayClient.AuthorizeAsync(PaymentRequest req) in C:\src\App1\Billing\PaymentGatewayClient.cs:line 114
+   at App1.Controllers.CheckoutController.Pay(CheckoutDto dto) in C:\src\App1\Controllers\CheckoutController.cs:line 52
+2026-12-16 10:04:28.310 +05:30 [ERR] (9) App1.Billing.PaymentGatewayClient: Payment authorization failed for invoice INV-2088
+System.InvalidOperationException: Payment gateway returned HTTP 502 BadGateway
+---> System.TimeoutException: The operation has timed out after 3000ms.
+   at App1.Billing.HttpClientWrapper.SendAsync(HttpRequestMessage req) in C:\src\App1\Billing\HttpClientWrapper.cs:line 78
+--- End of inner exception stack trace ---
+   at App1.Billing.PaymentGatewayClient.AuthorizeAsync(PaymentRequest req) in C:\src\App1\Billing\PaymentGatewayClient.cs:line 114
+   at App1.Controllers.CheckoutController.Pay(CheckoutDto dto) in C:\src\App1\Controllers\CheckoutController.cs:line 52
+2026-12-16 10:05:34.310 +05:30 [ERR] (7) App1.Billing.PaymentGatewayClient: Payment authorization failed for invoice INV-2110
+System.InvalidOperationException: Payment gateway returned HTTP 502 BadGateway
+---> System.TimeoutException: The operation has timed out after 3000ms.
+   at App1.Billing.HttpClientWrapper.SendAsync(HttpRequestMessage req) in C:\src\App1\Billing\HttpClientWrapper.cs:line 78
+--- End of inner exception stack trace ---
+   at App1.Billing.PaymentGatewayClient.AuthorizeAsync(PaymentRequest req) in C:\src\App1\Billing\PaymentGatewayClient.cs:line 114
+   at App1.Controllers.CheckoutController.Pay(CheckoutDto dto) in C:\src\App1\Controllers\CheckoutController.cs:line 52
+2026-12-16 10:06:55.700 +05:30 [ERR] (19) App1.Controllers.InvoiceController: Failed to generate PDF invoice
+System.NullReferenceException: Object reference not set to an instance of an object.
+   at App1.Pdf.InvoiceRenderer.Render(InvoiceModel model) in C:\src\App1\Pdf\InvoiceRenderer.cs:line 41

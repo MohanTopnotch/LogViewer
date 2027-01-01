@@ -1,0 +1,4 @@
+[2026-12-17 10:05:01] production.INFO: Laravel scheduler tick completed
+[2026-12-17 10:06:14] production.WARNING: Queue depth exceeded 500 jobs on default queue
+[2026-12-17 10:07:22] production.ERROR: SQLSTATE[HY000] [2002] Connection refused in /var/www/app/Database.php:42
+   at App\Database\Connection.connect(/var/www/app/Database.php:42)

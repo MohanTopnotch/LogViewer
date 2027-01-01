@@ -1,0 +1,17 @@
+{
+  "host": "192.168.5.194",
+  "port": 4101,
+  "apiToken": "pilot-agent-1-token-demo",
+  "apps": [
+    {
+      "id": "app1-dotnet",
+      "name": "App 1 - .NET Application",
+      "logDir": "./logs/app1-dotnet",
+      "filePattern": "*.log*",
+      "format": {
+        "type": "regex",
+        "pattern": "^(?<time>\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}\\.\\d{3}(?: [+-]\\d{2}:\\d{2})?)\\s+\\[(?<level>[A-Za-z]+)\\]\\s+(?:\\((?<thread>[^)]+)\\)\\s+)?(?<logger>[\\w.$]+):\\s+(?<message>.*)$"
+      }
+    }
+  ]
+}

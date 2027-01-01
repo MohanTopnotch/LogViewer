@@ -1,0 +1,8 @@
+2026-12-17 10:00:01,100 - worker.celery - INFO - [MainThread] Worker started with concurrency=4
+2026-12-17 10:01:12,240 - billing.stripe - WARNING - [Thread-2] Retry #1 for invoice inv_9921
+2026-12-17 10:02:30,512 - billing.stripe - ERROR - [Thread-2] Failed to capture payment for order ORD-771
+Traceback (most recent call last):
+  File "/app/billing/stripe.py", line 84, in capture_payment
+    resp = client.post("/v1/charges", timeout=3.0)
+TimeoutError: Request timed out after 3000ms
+2026-12-17 10:03:00,005 - worker.health - DEBUG - [MainThread] Heartbeat OK

@@ -1,0 +1,46 @@
+2026-12-16 10:01:05.400 ERROR [Thread-5] PaymentService - Payment failed for txn TX-9020
+java.lang.RuntimeException: Connection timeout
+    at PaymentService.process(PaymentService.java:45)
+    at PaymentController.pay(PaymentController.java:20)
+Caused by: java.net.SocketTimeoutException: Read timed out
+    at java.base/java.net.SocketInputStream.read(SocketInputStream.java:186)
+... 11 more
+2026-12-16 10:02:05.400 ERROR [Thread-1] PaymentService - Payment failed for txn TX-9040
+java.lang.RuntimeException: Connection timeout
+    at PaymentService.process(PaymentService.java:45)
+    at PaymentController.pay(PaymentController.java:20)
+Caused by: java.net.SocketTimeoutException: Read timed out
+    at java.base/java.net.SocketInputStream.read(SocketInputStream.java:186)
+... 11 more
+2026-12-16 10:03:05.400 ERROR [Thread-5] PaymentService - Payment failed for txn TX-9060
+java.lang.RuntimeException: Connection timeout
+    at PaymentService.process(PaymentService.java:45)
+    at PaymentController.pay(PaymentController.java:20)
+Caused by: java.net.SocketTimeoutException: Read timed out
+    at java.base/java.net.SocketInputStream.read(SocketInputStream.java:186)
+... 11 more
+2026-12-16 10:04:05.400 ERROR [Thread-1] PaymentService - Payment failed for txn TX-9080
+java.lang.RuntimeException: Connection timeout
+    at PaymentService.process(PaymentService.java:45)
+    at PaymentController.pay(PaymentController.java:20)
+Caused by: java.net.SocketTimeoutException: Read timed out
+    at java.base/java.net.SocketInputStream.read(SocketInputStream.java:186)
+... 11 more
+2026-12-16 10:05:05.400 ERROR [Thread-5] PaymentService - Payment failed for txn TX-9100
+java.lang.RuntimeException: Connection timeout
+    at PaymentService.process(PaymentService.java:45)
+    at PaymentController.pay(PaymentController.java:20)
+Caused by: java.net.SocketTimeoutException: Read timed out
+    at java.base/java.net.SocketInputStream.read(SocketInputStream.java:186)
+... 11 more
+2026-12-16 10:06:05.400 ERROR [Thread-1] PaymentService - Payment failed for txn TX-9120
+java.lang.RuntimeException: Connection timeout
+    at PaymentService.process(PaymentService.java:45)
+    at PaymentController.pay(PaymentController.java:20)
+Caused by: java.net.SocketTimeoutException: Read timed out
+    at java.base/java.net.SocketInputStream.read(SocketInputStream.java:186)
+... 11 more
+2026-12-16 10:07:00.500 ERROR [Thread-1] PaymentService - Payment failed
+java.lang.RuntimeException: Connection timeout
+    at PaymentService.process(PaymentService.java:45)
+    at PaymentController.pay(PaymentController.java:20)

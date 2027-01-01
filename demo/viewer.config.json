@@ -1,0 +1,76 @@
+{
+  "host": "192.168.5.194",
+  "port": 4000,
+  "agentTimeoutMs": 5000,
+  "sessionSecret": "demo-viewer-session-secret-change-in-prod",
+  "sessionTtlSeconds": 86400,
+  "ai": {
+    "enabled": true,
+    "provider": "ollama",
+    "baseUrl": "http://192.168.5.195:11434",
+    "model": "qwen2.5:7b",
+    "timeoutMs": 90000,
+    "redactPii": true,
+    "cacheTtlSeconds": 3600
+  },
+  "users": [
+    {
+      "username": "admin",
+      "displayName": "Admin User",
+      "role": "admin",
+      "password": "admin123"
+    },
+    {
+      "username": "operator",
+      "displayName": "Ops Engineer",
+      "role": "viewer",
+      "password": "ops123"
+    }
+  ],
+  "applications": [
+    {
+      "id": "app3-multitech",
+      "name": "Log Source (Multi-Technology)",
+      "description": "Unified log source supporting .NET, Java, Tomcat, JSON, Python, PHP, Go, Nginx, Node.js, and Syslog",
+      "agentUrl": "http://192.168.5.194:4102",
+      "agentAppId": "app3-multitech",
+      "apiToken": "pilot-agent-2-token-demo",
+      "agentConfigPath": "./agent2.config.json"
+    },
+    {
+      "id": "app1-dotnet",
+      "name": "App 1 - .NET Application (Server 1)",
+      "description": ".NET 8 Web API logs: application.log, error.log, debug.log, and rotated .gz",
+      "agentUrl": "http://192.168.5.194:4101",
+      "agentAppId": "app1-dotnet",
+      "apiToken": "pilot-agent-1-token-demo",
+      "agentConfigPath": "./agent1.config.json"
+    },
+    {
+      "id": "app2-java",
+      "name": "App 2 - Java Application (Server 2)",
+      "description": "Java Spring Boot logs: app.log, server.log, application-error.log, and rotated .gz",
+      "agentUrl": "http://192.168.5.194:4102",
+      "agentAppId": "app2-java",
+      "apiToken": "pilot-agent-2-token-demo",
+      "agentConfigPath": "./agent2.config.json"
+    },
+    {
+      "id": "app2-json",
+      "name": "App 2 - JSON Structured Logs",
+      "description": "JSON log format demo hosted on Agent 2",
+      "agentUrl": "http://192.168.5.194:4102",
+      "agentAppId": "app2-json",
+      "apiToken": "pilot-agent-2-token-demo",
+      "agentConfigPath": "./agent2.config.json"
+    },
+    {
+      "id": "offline-demo",
+      "name": "App 3 - Offline Server (Unreachable Demo)",
+      "description": "Simulates an unreachable Log Agent to demonstrate clear error reporting",
+      "agentUrl": "http://192.168.5.194:4199",
+      "agentAppId": "offline",
+      "apiToken": "unused-token"
+    }
+  ]
+}

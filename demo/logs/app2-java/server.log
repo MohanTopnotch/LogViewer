@@ -1,0 +1,3 @@
+2026-12-16 10:00:01.020 INFO  [main] org.apache.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-16 10:00:02.015 INFO  [main] org.springframework.web.servlet.DispatcherServlet - Completed initialization in 412 ms
+2026-12-16 10:02:00.400 WARN  [Catalina-utility-1] org.apache.tomcat.util.net.NioEndpoint - Approaching maxConnections (180/200)

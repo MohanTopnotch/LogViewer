@@ -1,0 +1,31 @@
+{
+  "host": "127.0.0.1",
+  "port": 4000,
+  "agentTimeoutMs": 8000,
+  "sessionTtlSeconds": 86400,
+  "users": [
+    {
+      "username": "admin",
+      "displayName": "Admin User",
+      "role": "admin",
+      "password": "change-me-admin"
+    },
+    {
+      "username": "dev",
+      "displayName": "Developer",
+      "role": "viewer",
+      "password": "change-me-dev"
+    }
+  ],
+  "applications": [
+    {
+      "id": "my-java-app",
+      "name": "My Java Application",
+      "description": "Production order processing service",
+      "agentUrl": "http://127.0.0.1:4101",
+      "agentAppId": "my-java-app",
+      "apiToken": "replace-with-strong-random-token"
+    }
+  ]
+}
+
